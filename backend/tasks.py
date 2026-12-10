@@ -17,14 +17,6 @@ def setup_database():
             writer.writerow(["id", "title", "status"])
 
 
-def get_tasks():
-    setup_database()
-
-    with open(TASKS_FILE, "r", newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
-        return list(reader)
-
-
 def add_task(title):
     setup_database()
 
